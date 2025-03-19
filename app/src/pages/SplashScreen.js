@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
-import { View, Text, ActivityIndicator, StyleSheet } from 'react-native';
+import { View, Text, ActivityIndicator, StyleSheet, Image, ImageBackground } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-// import Logo from '../components/Logo';
+import Logo from '../components/Logo';
 // import Header from '../components/Header';
 import { Color } from '../theme';
 
@@ -24,13 +24,13 @@ const SplashScreen = ({ navigation }) => {
   }, [navigation]);
 
   return (
-    <View style={styles.container}>
-      {/* <Logo/> */}
+    <ImageBackground source={require('../../../assets/images/icon.png')} style={styles.container}>
+      <Logo/>
       <View style={styles.loadingContainer}>
-      <ActivityIndicator size="large" color="#0000ff" />
-      <Text>Loading...</Text>
+          <ActivityIndicator size="large" color={Color.primaryDark} />
+          <Text style={{textAlign:"center"}}>Loading...</Text>
       </View>
-    </View>
+    </ImageBackground>
   );
 };
 
@@ -40,14 +40,13 @@ const styles = StyleSheet.create({
     height:"100%",
     color:"#fff",
     flex: 1,
-    backgroundColor:Color.primaryLight,
-    justifyContent: 'center',
-    position:'relative',
-    alignItems: 'center',
+    
   },
   loadingContainer:{
     position:'absolute',
     bottom:0,
+    left:0,
+    right:0,
     margin:20
   }
 });

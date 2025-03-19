@@ -49,7 +49,6 @@ export default function RootLayout() {
             <Provider store={store}>
                 <App />
             </Provider>
-
         </ThemeProvider>
     );
 }

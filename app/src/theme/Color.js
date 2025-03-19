@@ -178,9 +178,9 @@ export default {
   borderColor: '#B1B1B1',
   iconFillColor: '#B7DFC5',
 
-  primary: '#4582e3',
-  primaryDark: '#4582e3',
-  primaryLight: '#c8dcff',
+  primary: '#6263d6',
+  primaryDark: '#6263d6',
+  primaryLight: '#e3e5d8',
   secondary: '#FF00AA',
   secondaryDark: '#c50384',
   secondaryLight: '#fc40be',

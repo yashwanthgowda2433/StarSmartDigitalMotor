@@ -86,9 +86,9 @@ android {
     buildToolsVersion rootProject.ext.buildToolsVersion
     compileSdk rootProject.ext.compileSdkVersion
 
-    namespace 'com.yash8550.StarSmartDigitalMotor'
+    namespace 'org.StarSmartDigital.motor'
     defaultConfig {
-        applicationId 'com.yash8550.StarSmartDigitalMotor'
+        applicationId 'org.StarSmartDigital.motor'
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1
