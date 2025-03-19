@@ -37,7 +37,7 @@
         "expo-splash-screen",
         {
           "image": "./assets/images/Star_logo.png",
-          "imageWidth": 200,
+          "imageWidth": 180,
           "resizeMode": "contain",
           "backgroundColor": "#ffffff"
         }

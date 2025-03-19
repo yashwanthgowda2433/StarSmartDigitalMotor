@@ -28,7 +28,7 @@ const SplashScreen = ({ navigation }) => {
     }, [navigation]);
 
     return (
-        <ImageBackground source={require('../../../assets/images/background.jpg')} style={styles.container}>
+        <ImageBackground source={require('../../../assets/images/WaterBackground.png')} style={styles.container}>
             <Logo />
             <View style={styles.textContainer}>
                     <Text style={{textAlign:"center", fontSize:18}}>Smart Electric Starters </Text>
@@ -41,8 +41,8 @@ const SplashScreen = ({ navigation }) => {
                     </TouchableOpacity>
                 :
                     <>
-                        <ActivityIndicator size="large" color={Color.primaryDark} />
-                        <Text style={{ textAlign: "center" }}>Loading...</Text>
+                        <ActivityIndicator size="large" color={Color.primaryLight} />
+                        <Text style={{ textAlign: "center", color:Color.white }}>Loading...</Text>
                     </>
                 }
             </View>
@@ -66,7 +66,8 @@ const styles = StyleSheet.create({
         bottom: 0,
         left: 0,
         right: 0,
-        margin: 20
+        margin: 30,
+        marginBottom:40
     },
     button:{
         backgroundColor: Color.primaryDark,
