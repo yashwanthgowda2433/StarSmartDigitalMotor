@@ -11,32 +11,45 @@ import 'react-native-reanimated';
 import { useColorScheme } from '@/hooks/useColorScheme';
 import App from './src/App';
 import store from './src/redux/store';
+import { StatusBar } from 'react-native';
 
 // Prevent the splash screen from auto-hiding before asset loading is complete.
 SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
-  const colorScheme = useColorScheme();
-  const [loaded] = useFonts({
-    SpaceMono: require('../assets/fonts/SpaceMono-Regular.ttf'),
-  });
+    const colorScheme = useColorScheme();
+    const [loaded] = useFonts({
+        SpaceMono: require('../assets/fonts/SpaceMono-Regular.ttf'),
+    });
 
-  useEffect(() => {
-    if (loaded) {
-      SplashScreen.hideAsync();
+    useEffect(() => {
+        if (loaded) {
+            SplashScreen.hideAsync();
+        }
+
+        if (colorScheme === 'dark') {
+            // if(Platform.OS == "android"){
+            StatusBar.setBackgroundColor('#666');
+            // }
+            StatusBar.setBarStyle('light-content')
+        } else {
+            // if(Platform.OS == "android"){
+            StatusBar.setBackgroundColor('#ffff');
+            // }
+            StatusBar.setBarStyle('dark-content')
+        }
+    }, [loaded, colorScheme]);
+
+    if (!loaded) {
+        return null;
     }
-  }, [loaded]);
 
-  if (!loaded) {
-    return null;
-  }
-
-  return (
-    <ThemeProvider value={DefaultTheme}>
+    return (
+        <ThemeProvider value={DefaultTheme}>
             <Provider store={store}>
-                      <App />
+                <App />
             </Provider>
-          
-    </ThemeProvider>
-  );
+
+        </ThemeProvider>
+    );
 }
