@@ -4,7 +4,7 @@
     "slug": "StarSmartDigitalMotor",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/images/ic_launcher-white.png",
+    "icon": "./assets/images/icLauncherLogo.png",
     "scheme": "myapp",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
@@ -19,7 +19,7 @@
       "versionCode": 1,
       "jsEngine": "hermes",
       "adaptiveIcon": {
-        "foregroundImage": "./assets/images/ic_launcher.png",
+        "foregroundImage": "./assets/images/icLauncherLogo.png",
         "backgroundColor": "#ffffff"
       },
       "permissions": [

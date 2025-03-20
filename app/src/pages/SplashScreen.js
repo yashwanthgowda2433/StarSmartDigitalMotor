@@ -37,7 +37,7 @@ const SplashScreen = ({ navigation }) => {
             <View style={styles.loadingContainer}>
                 {showButton ?
                     <TouchableOpacity onPress={()=>{}} style={styles.button}>
-                            <Text style={{fontSize:22, color:Color.white, textAlign:"center"}}>Get Started</Text>
+                            <Text style={{fontSize:18, color:Color.white, textAlign:"center"}}>Get Started</Text>
                     </TouchableOpacity>
                 :
                     <>
@@ -71,7 +71,7 @@ const styles = StyleSheet.create({
     },
     button:{
         backgroundColor: Color.primaryDark,
-        padding:15,
+        padding:12,
         borderRadius:10,
 
     }
