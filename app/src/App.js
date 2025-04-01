@@ -7,6 +7,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Updates from 'expo-updates';
 
 import SplashScreen from './pages/SplashScreen';
+import AddStarter from './pages/AddStarter';
 
 
 const Stack = createNativeStackNavigator();
@@ -18,8 +19,8 @@ function AppNavigator() {
     return (
       <Stack.Navigator screenOptions={{ headerShown: false }}>
         <Stack.Screen name="Splash" component={SplashScreen}/>
-        {/* <Stack.Screen name="Login" component={LoginScreen} />
-        <Stack.Screen name="Signup" component={SignupScreen} />
+        <Stack.Screen name="AddStarter" component={AddStarter} />
+        {/* <Stack.Screen name="Signup" component={SignupScreen} />
         <Stack.Screen name="Home" component={HomeScreen} />
         <Stack.Screen name="Valve" component={ValveScreen} />
   

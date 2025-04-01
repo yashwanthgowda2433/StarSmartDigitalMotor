@@ -11,6 +11,7 @@ const SplashScreen = ({ navigation }) => {
         const checkUser = async () => {
             const user = await AsyncStorage.getItem('user');
             if (user) {
+                navigation.replace('Home')
                 // navigation.replace('Home'); // Navigate to Home if user data exists
                 // navigation.replace('Login'); // Navigate to Login if no user data
 
@@ -36,7 +37,7 @@ const SplashScreen = ({ navigation }) => {
             </View>
             <View style={styles.loadingContainer}>
                 {showButton ?
-                    <TouchableOpacity onPress={()=>{}} style={styles.button}>
+                    <TouchableOpacity onPress={()=>{navigation.navigate('AddStarter')}} style={styles.button}>
                             <Text style={{fontSize:18, color:Color.white, textAlign:"center"}}>Get Started</Text>
                     </TouchableOpacity>
                 :
