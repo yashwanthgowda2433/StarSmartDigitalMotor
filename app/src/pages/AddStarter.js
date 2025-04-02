@@ -1,12 +1,18 @@
 import React, { useEffect, useState } from 'react';
-import { View, Text, ActivityIndicator, StyleSheet, Image, ImageBackground, TouchableOpacity } from 'react-native';
+import { View, Text, ActivityIndicator, StyleSheet, Image, ImageBackground, TouchableOpacity, TextInput, ScrollView } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { Picker } from '@react-native-picker/picker';
 import Logo from '../components/Logo';
 // import Header from '../components/Header';
 import { Color } from '../theme';
 
 const AddStarter = ({ navigation }) => {
     const [showButton, setShowButton] = useState(false);
+    const [focusedField, setFocusedField] = useState(null);
+    const [formValues, setFormValues] = useState({});
+    const [formErrors, setFormErrors] = useState({});
+    const [isLoading, setIsLoading] = useState(false);
+
     useEffect(() => {
         const checkUser = async () => {
             const user = await AsyncStorage.getItem('user');
@@ -15,23 +21,78 @@ const AddStarter = ({ navigation }) => {
                 // navigation.replace('Login'); // Navigate to Login if no user data
 
             }
-            
+
         };
 
     }, [navigation]);
 
+    function handleChange(key, value) {
+        var data = {};
+        data[key] = value;
+        setFormValues(prev => ({ ...prev, [key]: value }))
+
+    }
+
     return (
-        <View style={styles.container}>
+        <ScrollView style={styles.container}>
             <Logo />
-            
-            <View style={styles.loadingContainer}>
-                
-                    <TouchableOpacity onPress={()=>{}} style={styles.button}>
-                            <Text style={{fontSize:18, color:Color.white, textAlign:"center"}}>Add Starter</Text>
+
+            <View style={styles.formContainer}>
+                <View style={styles.inputRow}>
+                    <Text style={styles.label}>Starter Type <Text style={styles.required}>*</Text></Text>
+                    <View style={{ ...styles.inputDropdown, borderColor: focusedField === 'starterType' ? Color.primaryDark : Color.lightgray, }}
+                    >
+                        <Picker
+                            selectedValue={formValues?.starterType}
+                            onValueChange={(itemValue) =>
+                                handleChange('starterType', itemValue)
+                            }
+                            style={{marginTop:-5,height:54, marginBottom:-5}}
+                            onFocus={() => setFocusedField('starterType')}
+                            onBlur={() => setFocusedField(null)}
+                            itemStyle={{ borderRadius:15, color: Color.primaryDark, fontSize:17 }}
+                            >
+                            <Picker.Item label="Select" value="" />
+                            <Picker.Item label="Single Phase Starter" value="Single Phase Starter" />
+                            <Picker.Item label="Combined Starters" value="Combined Starters" />
+                            <Picker.Item label="3 Phase Starters" value="3 Phase Starters" />
+
+                        </Picker>
+                    </View>
+                </View>
+
+                <View style={styles.inputRow}>
+                    <Text style={styles.label}>Starter Name <Text style={styles.required}>*</Text></Text>
+                    <TextInput
+                        style={{ ...styles.inputText, borderColor: focusedField === 'starterName' ? Color.primaryDark : Color.lightgray, }}
+                        value={formValues?.starterName}
+                        placeholder='Enter Starter Name'
+                        onChange={(e) => { handleChange('starterName', e.target.value) }}
+                        onFocus={() => setFocusedField('starterName')}
+                        onBlur={() => setFocusedField(null)}
+                    />
+                </View>
+
+                <View style={styles.inputRow}>
+                    <Text style={styles.label}>Starter GSM Number <Text style={styles.required}>*</Text></Text>
+                    <TextInput
+                        style={{ ...styles.inputText, borderColor: focusedField === 'gsmNumber' ? Color.primaryDark : Color.lightgray, }}
+                        value={formValues?.gsmNumber}
+                        keyboardType="numeric"
+                        placeholder='Enter Starter GSM Number'
+                        onChange={(e) => { handleChange('gsmNumber', e.target.value) }}
+                        onFocus={() => setFocusedField('gsmNumber')}
+                        onBlur={() => setFocusedField(null)}
+                    />
+                </View>
+
+                <View style={styles.inputRow}>
+                    <TouchableOpacity onPress={() => { }} style={styles.button}>
+                        <Text style={{ fontSize: 18, color: Color.white, textAlign: "center" }}>Add Starter</Text>
                     </TouchableOpacity>
-               
+                </View>
             </View>
-        </View>
+        </ScrollView>
     );
 };
 
@@ -44,21 +105,52 @@ const styles = StyleSheet.create({
         backgroundColor: Color.secondary
 
     },
-    textContainer:{
-        width:"100%"
+    textContainer: {
+        width: "100%"
     },
-    loadingContainer: {
-        position: 'absolute',
-        bottom: 0,
-        left: 0,
-        right: 0,
+    formContainer: {
+        flex: 1,
         margin: 30,
-        marginBottom:40
+        marginBottom: 20
     },
-    button:{
+    inputRow: {
+        flexDirection: "column",
+        marginBottom: 20
+    },
+    label: {
+        fontSize: 16,
+        fontWeight: 500,
+        color: "#444",
+        marginLeft: 10,
+        marginBottom: 3
+    },
+    inputDropdown: {
+        backgroundColor: Color.white,
+        borderColor: Color.lightgray,
+        borderWidth: 2,
+        paddingLeft: 10,
+        paddingRight: 10,
+        fontSize: 16,
+        borderRadius: 10
+    },
+    inputText: {
+        backgroundColor: Color.white,
+        paddingTop: 12,
+        paddingBottom: 12,
+        padding: 20,
+        borderColor: Color.lightgray,
+        borderWidth: 2,
+        fontSize: 16,
+        borderRadius: 10
+    },
+    required:{
+        color:Color.red
+    },
+    button: {
         backgroundColor: Color.primaryDark,
-        padding:12,
-        borderRadius:10,
+        padding: 12,
+        borderRadius: 10,
+        marginTop: 10
 
     }
 });
