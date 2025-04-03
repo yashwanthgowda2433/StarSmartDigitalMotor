@@ -2,11 +2,16 @@ import React, { useEffect, useState } from 'react';
 import { View, Text, ActivityIndicator, StyleSheet, Image, ImageBackground, TouchableOpacity, TextInput, ScrollView } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Picker } from '@react-native-picker/picker';
+import { useDispatch } from 'react-redux';
+
 import Logo from '../components/Logo';
 // import Header from '../components/Header';
 import { Color } from '../theme';
+import { login } from '../redux/features/authSlice';
+import showToast from '../components/ShowToast';
 
 const AddStarter = ({ navigation }) => {
+    const dispatch = useDispatch();
     const [showButton, setShowButton] = useState(false);
     const [focusedField, setFocusedField] = useState(null);
     const [formValues, setFormValues] = useState({});
@@ -17,12 +22,13 @@ const AddStarter = ({ navigation }) => {
         const checkUser = async () => {
             const user = await AsyncStorage.getItem('user');
             if (user) {
-                // navigation.replace('Home'); // Navigate to Home if user data exists
+                navigation.replace('Home'); // Navigate to Home if user data exists
                 // navigation.replace('Login'); // Navigate to Login if no user data
 
             }
 
         };
+        checkUser();
 
     }, [navigation]);
 
@@ -33,6 +39,58 @@ const AddStarter = ({ navigation }) => {
 
     }
 
+    async function handleSubmit() {
+        try {
+
+            if (formValues) {
+                if (formValues.starterType == "" || formValues.starterType == null) {
+                    setFormErrors(prev => ({ ...prev, starterType: "Please select Starter type!" }))
+                    return;
+                }else{
+                    setFormErrors(prev => ({ ...prev, starterType: ""}))
+                }
+                console.log(formValues)
+                if (formValues.starterName == "" || formValues.starterName == null) {
+                    setFormErrors(prev => ({ ...prev, starterName: "Please enter Starter name!" }))
+                    return;
+                }else{
+                    setFormErrors(prev => ({ ...prev, starterName: "" }))
+                }
+
+                console.log(formValues.starterName.toString().length)
+                if (formValues.starterName.toString().length > 30) {
+                    setFormErrors(prev => ({ ...prev, starterName: "You can enter upto 30 characters!" }))
+                    return;
+                }else{
+                    setFormErrors(prev => ({ ...prev, starterName: "" }))
+                }
+
+                if (formValues.gsmNumber == "" || formValues.gsmNumber == null || formValues.gsmNumber.toString().length != 10) {
+                    setFormErrors(prev => ({ ...prev, gsmNumber: "Please enter a valid 10-digit Phone number!" }))
+                    return;
+                }else{
+                    setFormErrors(prev => ({ ...prev, gsmNumber: "" }))
+                }
+                setIsLoading(true);
+
+                await AsyncStorage.setItem('user', JSON.stringify(formValues)); // Save user to storage
+
+                dispatch(login(formValues)); // Save user to Redux
+                navigation.replace('Home'); // Redirect to Home
+                setIsLoading(false);
+                showToast("Successfully Loggedin!");
+
+            }
+        } catch (err) {
+            console.log(err)
+            setIsLoading(false);
+
+            showToast("Failed to Login!");
+
+        }
+
+    }
+
     return (
         <ScrollView style={styles.container}>
             <Logo />
@@ -40,18 +98,19 @@ const AddStarter = ({ navigation }) => {
             <View style={styles.formContainer}>
                 <View style={styles.inputRow}>
                     <Text style={styles.label}>Starter Type <Text style={styles.required}>*</Text></Text>
-                    <View style={{ ...styles.inputDropdown, borderColor: focusedField === 'starterType' ? Color.primaryDark : Color.lightgray, }}
+                    <View style={{ ...styles.inputDropdown, borderColor: focusedField === 'starterType' ? Color.primaryDark : formErrors?.starterType?Color.red:Color.lightgray, }}
                     >
                         <Picker
                             selectedValue={formValues?.starterType}
-                            onValueChange={(itemValue) =>
-                                handleChange('starterType', itemValue)
+                            onValueChange={(itemValue) =>{
+                                    handleChange('starterType', itemValue)
+                                }
                             }
-                            style={{marginTop:-5,height:54, marginBottom:-5}}
+                            style={{ marginTop: -5, height: 54, marginBottom: -5 }}
                             onFocus={() => setFocusedField('starterType')}
                             onBlur={() => setFocusedField(null)}
-                            itemStyle={{ borderRadius:15, color: Color.primaryDark, fontSize:17 }}
-                            >
+                            itemStyle={{ borderRadius: 15, color: Color.primaryDark, fontSize: 17 }}
+                        >
                             <Picker.Item label="Select" value="" />
                             <Picker.Item label="Single Phase Starter" value="Single Phase Starter" />
                             <Picker.Item label="Combined Starters" value="Combined Starters" />
@@ -59,35 +118,41 @@ const AddStarter = ({ navigation }) => {
 
                         </Picker>
                     </View>
+                    {formErrors?.starterType?<Text style={styles.required}>{formErrors?.starterType}</Text>:<></>}
+
                 </View>
 
                 <View style={styles.inputRow}>
                     <Text style={styles.label}>Starter Name <Text style={styles.required}>*</Text></Text>
                     <TextInput
-                        style={{ ...styles.inputText, borderColor: focusedField === 'starterName' ? Color.primaryDark : Color.lightgray, }}
+                        style={{ ...styles.inputText, borderColor: focusedField === 'starterName' ? formErrors?.starterName?Color.red:Color.primaryDark : formErrors?.starterName?Color.red:Color.lightgray, }}
                         value={formValues?.starterName}
                         placeholder='Enter Starter Name'
-                        onChange={(e) => { handleChange('starterName', e.target.value) }}
+                        onChangeText={(val) => { handleChange('starterName', val) }}
                         onFocus={() => setFocusedField('starterName')}
                         onBlur={() => setFocusedField(null)}
                     />
+                    {formErrors?.starterName?<Text style={styles.required}>{formErrors?.starterName}</Text>:<></>}
+
                 </View>
 
                 <View style={styles.inputRow}>
                     <Text style={styles.label}>Starter GSM Number <Text style={styles.required}>*</Text></Text>
                     <TextInput
-                        style={{ ...styles.inputText, borderColor: focusedField === 'gsmNumber' ? Color.primaryDark : Color.lightgray, }}
+                        style={{ ...styles.inputText, borderColor: focusedField === 'gsmNumber' ? formErrors?.gsmNumber?Color.red:Color.primaryDark : formErrors?.gsmNumber?Color.red : Color.lightgray, }}
                         value={formValues?.gsmNumber}
-                        keyboardType="numeric"
+                       keyboardType="number-pad"
                         placeholder='Enter Starter GSM Number'
-                        onChange={(e) => { handleChange('gsmNumber', e.target.value) }}
+                        onChangeText={(val) => { handleChange('gsmNumber', val) }}
                         onFocus={() => setFocusedField('gsmNumber')}
                         onBlur={() => setFocusedField(null)}
                     />
+                    {formErrors?.gsmNumber?<Text style={styles.required}>{formErrors?.gsmNumber}</Text>:<></>}
+
                 </View>
 
                 <View style={styles.inputRow}>
-                    <TouchableOpacity onPress={() => { }} style={styles.button}>
+                    <TouchableOpacity onPress={() => { isLoading?"":handleSubmit(); }} style={styles.button}>
                         <Text style={{ fontSize: 18, color: Color.white, textAlign: "center" }}>Add Starter</Text>
                     </TouchableOpacity>
                 </View>
@@ -143,8 +208,8 @@ const styles = StyleSheet.create({
         fontSize: 16,
         borderRadius: 10
     },
-    required:{
-        color:Color.red
+    required: {
+        color: Color.red
     },
     button: {
         backgroundColor: Color.primaryDark,

@@ -9,6 +9,7 @@ const SplashScreen = ({ navigation }) => {
     const [showButton, setShowButton] = useState(false);
     useEffect(() => {
         const checkUser = async () => {
+            // await AsyncStorage.setItem('user',"");
             const user = await AsyncStorage.getItem('user');
             if (user) {
                 navigation.replace('Home')

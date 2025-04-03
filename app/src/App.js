@@ -8,6 +8,7 @@ import * as Updates from 'expo-updates';
 
 import SplashScreen from './pages/SplashScreen';
 import AddStarter from './pages/AddStarter';
+import HomeScreen from './pages/HomeScreen';
 
 
 const Stack = createNativeStackNavigator();
@@ -20,6 +21,8 @@ function AppNavigator() {
       <Stack.Navigator screenOptions={{ headerShown: false }}>
         <Stack.Screen name="Splash" component={SplashScreen}/>
         <Stack.Screen name="AddStarter" component={AddStarter} />
+        <Stack.Screen name="Home" component={HomeScreen} />
+
         {/* <Stack.Screen name="Signup" component={SignupScreen} />
         <Stack.Screen name="Home" component={HomeScreen} />
         <Stack.Screen name="Valve" component={ValveScreen} />
