@@ -4,8 +4,11 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import Logo from '../components/Logo';
 // import Header from '../components/Header';
 import { Color } from '../theme';
+import { useNavigation } from '@react-navigation/native';
 
-const SplashScreen = ({ navigation }) => {
+
+const SplashScreen = () => {
+    const navigation = useNavigation();
     const [showButton, setShowButton] = useState(false);
     useEffect(() => {
         const checkUser = async () => {

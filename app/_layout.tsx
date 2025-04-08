@@ -1,6 +1,6 @@
 import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
 import { useFonts } from 'expo-font';
-import { Provider } from 'react-redux';
+import { Provider, useDispatch } from 'react-redux';
 
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
@@ -12,9 +12,35 @@ import { useColorScheme } from '@/hooks/useColorScheme';
 import App from './src/App';
 import store from './src/redux/store';
 import { StatusBar } from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { login } from './src/redux/features/authSlice';
+
 
 // Prevent the splash screen from auto-hiding before asset loading is complete.
 SplashScreen.preventAutoHideAsync();
+
+
+// LoginHandler component handles login logic
+const LoginHandler = ({ children }) => {
+    const dispatch = useDispatch();
+
+    useEffect(() => {
+        const checkLogin = async () => {
+            try {
+                const user = await AsyncStorage.getItem('user');
+                if (user) {
+                    dispatch(login(JSON.parse(user)));
+                }
+            } catch (error) {
+                console.error('Error checking login:', error);
+            }
+        };
+        checkLogin();
+    }, [dispatch]);
+
+    return <>{children}</>; // Render children after login check
+};
+
 
 export default function RootLayout() {
     const colorScheme = useColorScheme();
@@ -45,10 +71,12 @@ export default function RootLayout() {
     }
 
     return (
-        <ThemeProvider value={DefaultTheme}>
+        // <ThemeProvider value={DefaultTheme}>
             <Provider store={store}>
-                <App />
+                <LoginHandler>
+                    <App />
+                </LoginHandler>
             </Provider>
-        </ThemeProvider>
+        // </ThemeProvider>
     );
 }

@@ -57,7 +57,7 @@ const styles = StyleSheet.create({
         position: "relative",
         height: "100%",
         flex: 1,
-        backgroundColor: Color.primaryDark
+        backgroundColor: "#2b355f"
     },
     container: {
         position: "relative",

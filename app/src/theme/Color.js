@@ -182,7 +182,7 @@ export default {
   primaryDark: '#293a82',
   primaryLight: '#e3e5d8',
   secondary: '#fff4ebcc',
-  secondaryDark: '#c50384',
+  secondaryDark: '#ff8631',
   secondaryLight: '#fc40be',
   lightWhite: '#dfdfdf',
   lightBlack: '#333333',

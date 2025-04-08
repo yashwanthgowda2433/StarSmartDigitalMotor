@@ -74,8 +74,9 @@ const AddStarter = ({ navigation }) => {
                 setIsLoading(true);
 
                 await AsyncStorage.setItem('user', JSON.stringify(formValues)); // Save user to storage
+                const user = formValues;
 
-                dispatch(login(formValues)); // Save user to Redux
+                dispatch(login(user)); // Save user to Redux
                 navigation.replace('Home'); // Redirect to Home
                 setIsLoading(false);
                 showToast("Successfully Loggedin!");
