@@ -71,12 +71,12 @@ export default function RootLayout() {
     }
 
     return (
-        // <ThemeProvider value={DefaultTheme}>
+        <ThemeProvider value={DefaultTheme}>
             <Provider store={store}>
                 <LoginHandler>
                     <App />
                 </LoginHandler>
             </Provider>
-        // </ThemeProvider>
+        </ThemeProvider>
     );
 }

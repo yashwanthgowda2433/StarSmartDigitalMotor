@@ -13,23 +13,18 @@ import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityI
 import Entypo from 'react-native-vector-icons/Entypo';
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
-const sideBar = () => {
+const sideBar = ({ handleLogout }) => {
     const navigation = useNavigation();
     const dispatch = useDispatch();
-    
+
     const user = useSelector((state) => state.auth.user);
     console.log(user)
     const [menuVisible, setMenuVisible] = useState(false);
 
-    useEffect(()=>{
+    useEffect(() => {
 
-    },[navigation])
-    const handleLogout = async () => {
-        console.log(true)
-        await AsyncStorage.removeItem('user');
-        dispatch(logout());
-        navigation.replace('AddStarter');
-    };
+    }, [user, navigation])
+
 
     return (
 
@@ -39,10 +34,13 @@ const sideBar = () => {
                     <Text style={{ color: "#808bba", fontSize: 18, fontWeight: 600 }}>Starter</Text>
                 </View>
                 <View style={styles.starterButton}>
-                    <MaterialCommunityIcons name="pump" style={styles.starterIcon} size={22} color={Color.white} />
-                    <Entypo name="dot-single" style={styles.starterIcon2} size={32} color={Color.green} />
-
-                    <Text style={{ color: Color.white, textAlign: "center", fontWeight: 600, fontSize: 19 }}>{user?.starterName?user?.starterName:"Empty"}</Text>
+                    <View style={styles.starterIcon}>
+                        <View style={styles.starterIconCont}>
+                            <MaterialCommunityIcons name="pump" size={22} color={Color.white} />
+                            <Entypo name="dot-single" style={styles.starterIcon2} size={32} color={Color.green} />
+                        </View>
+                    </View>
+                    <Text style={{ color: Color.white, textAlign: "center", fontWeight: 600, fontSize: 19 }}>{user?.starterName ? user?.starterName : "Empty"}</Text>
 
                     <View style={styles.arrowDown}>
                         <Menu
@@ -60,9 +58,14 @@ const sideBar = () => {
                                 </TouchableOpacity>
                             }
                             onRequestClose={() => setMenuVisible(false)}
-                            style={{ marginTop: 20,marginLeft:-100 }}
+                            style={{ marginTop: 20, marginLeft: -100 }}
                         >
-                            <MenuItem onPress={handleLogout}><Text  style={{color:Color.red, textAlign:"center"}}>Delete</Text></MenuItem>
+                            <MenuItem onPress={handleLogout}>
+                                <View style={{ flexDirection:"row", alignItems:"center" }}>
+                                    <MaterialCommunity name="delete" size={16} color={Color.red} />
+                                    <Text style={{ color: Color.red, textAlign: "center", fontSize:16}}> Delete</Text>
+                                </View>
+                            </MenuItem>
                         </Menu>
                     </View>
 
@@ -133,13 +136,12 @@ const styles = StyleSheet.create({
         left: 0,
         marginLeft: 10
     },
+    starterIconCont: {
+        position: "relative"
+    },
     starterIcon2: {
         position: "absolute",
         left: 0,
-        marginLeft: 12,
-        bottom: 0,
-        marginBottom: 0,
-        fontWeight: 600
     },
     arrowDown: {
         position: "absolute",
