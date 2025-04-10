@@ -1,19 +1,16 @@
-import React, { useState } from "react";
-import { StyleSheet, Text, View } from "react-native";
-import { Color } from "../theme";
+import React,{ useState } from "react";
 import { useSelector } from "react-redux";
-
+import { StyleSheet, Text, View } from "react-native";
+import { Color } from "../../theme";
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 
-const Home = () => {
+const TitleCard = ()=>{
     const user = useSelector((state) => state.auth.user);
     const [simData, setSimData] = useState([{ name: 'AIRTEL', signalStrength: 2 }]);
 
     return (
-        <View style={styles.bodyContainer}>
-            <View style={styles.card}>
-                <View style={styles.rowCard}>
+        <View style={styles.rowCard}>
                     <View style={{...styles.colCard, marginLeft:4}}>
                         <View style={styles.iconContainer}>
                             <MaterialCommunityIcons name="pump" size={16} color={Color.white} />
@@ -46,47 +43,14 @@ const Home = () => {
                             </View>
                         ))}
                     </View>
-                </View>
             </View>
-
-            <View style={styles.card}>
-                <Text>Welcome</Text>
-            </View>
-
-        </View>
     )
 }
 
-export default Home;
+export default TitleCard;
 
 const styles = StyleSheet.create({
-    bodyContainer: {
-        width: "100%",
-        flexDirection: "column",
-        padding: 20
-    },
-    card: {
-        backgroundColor: Color.white,
-        paddingTop: 15,
-        paddingBottom: 15,
 
-        paddingLeft: 15,
-        paddingRight: 15,
-        margin: 5,
-        marginBottom: 15,
-        borderRadius: 10,
-        // iOS shadow
-        shadowColor: '#000',
-        shadowOffset: {
-            width: 0,
-            height: 2,
-        },
-        shadowOpacity: 0.25,
-        shadowRadius: 3.84,
-
-        // Android shadow
-        elevation: 5,
-    },
     rowCard: {
         flexDirection: "row",
         width: "100%"

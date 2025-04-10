@@ -4,7 +4,7 @@ import { Color } from "../theme";
 
 import Header from "../components/Header";
 import SideBar from "../components/SideBar";
-import Home from "../components/Home";
+import Home from "../components/Home/Home";
 import { router } from "expo-router";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useDispatch } from "react-redux";
