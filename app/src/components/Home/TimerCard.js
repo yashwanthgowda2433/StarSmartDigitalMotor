@@ -11,7 +11,13 @@ const TimerCard = ()=>{
 
     return (
         <View style={styles.rowCard}>
-            <View style={styles.colCard}><Text>Welcome</Text></View>
+            <View style={styles.colCard}>
+                <View style={styles.hourCircle}>
+                    <View style={styles.minuteCircle}>
+                        <View style={styles.timeCircle}></View>
+                    </View>
+                </View>
+            </View>
             <View style={styles.colCard}><Text>Timer</Text></View>
 
         </View>
