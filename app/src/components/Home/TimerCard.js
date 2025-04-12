@@ -9,7 +9,7 @@ import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import Svg, { Circle, Line, Polygon, Text as SvgText } from 'react-native-svg';
 
 const { width } = Dimensions.get('window');
-const CLOCK_SIZE = width * 0.35;
+const CLOCK_SIZE = 350 * 0.35;
 const CENTER = CLOCK_SIZE / 2;
 const RADIUS = CENTER - 10;
 
@@ -44,7 +44,11 @@ const TimerCard = () => {
     const minPos = getCoordinates(RADIUS * 0.95, minAngle);
     const hourPos = getCoordinates(RADIUS * 0.95, hourAngle);
 
-    const getHandTrianglePoints = (angleDeg, length, width, offsetFromCenter = 39) => {
+    const getHandTrianglePoints = (angleDeg, length, width, offsetFromCenter ) => {
+        if (offsetFromCenter === undefined) {
+            offsetFromCenter = 39;
+        }
+
         const angle = (Math.PI / 180) * angleDeg;
 
         // Starting base point (on the border instead of center)
@@ -119,10 +123,10 @@ const TimerCard = () => {
                         >
                             {`${String(time.getHours()).padStart(2, '0')}:${String(time.getMinutes()).padStart(2, '0')}`}
                         </SvgText>
-                        <Polygon points={getHandTrianglePoints(hourAngle, RADIUS * 0.13, 4)} fill={Color.secondaryDark} />
+                        <Polygon points={getHandTrianglePoints(hourAngle, RADIUS * 0.12, 4)} fill={Color.primaryDark} />
 
                         {/* Minute hand triangle */}
-                        <Polygon points={getHandTrianglePoints(minAngle, RADIUS * 0.18, 3)} fill={Color.primaryDark} />
+                        <Polygon points={getHandTrianglePoints(minAngle, RADIUS * 0.18, 2.5)} fill={Color.primaryDark} />
                     </Svg>
                 </View>
 
@@ -134,7 +138,7 @@ const TimerCard = () => {
                         
                     </View>
                 </View>
-                <View style={{...styles.row, marginTop:15, justifyContent:"center", alignItems:"center"}}>
+                <View style={{...styles.row, marginTop:15, justifyContent:"space-around", alignItems:"center"}}>
                     <TouchableOpacity style={styles.manualButton}>
                         <Text style={{color:Color.white, fontWeight:500}}>Manual</Text>
                     </TouchableOpacity>
@@ -161,7 +165,8 @@ const styles = StyleSheet.create({
         alignItems: "center",
         marginLeft: 10,
         position: "relative",
-        width: "40%"
+        width: "42%",
+        marginLeft:-1
     },
     colCard2: {
         flexDirection: "column",
@@ -169,7 +174,7 @@ const styles = StyleSheet.create({
         alignItems: "center",
         marginLeft: 10,
         position: "relative",
-        width: "60%"
+        width: "50%"
     },
     row: {
         flexDirection: "row",
@@ -190,7 +195,7 @@ const styles = StyleSheet.create({
         padding: 10,
         backgroundColor: Color.primaryDark,
         borderRadius:7,
-        minWidth:70,
+        minWidth:50,
         alignItems:"center",
         marginRight:15
     },

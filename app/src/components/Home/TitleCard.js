@@ -69,7 +69,7 @@ const styles = StyleSheet.create({
         borderRadius:5
     },
     starterName:{
-        fontSize: 18,
+        fontSize: 20,
         fontWeight: 600,
         color: Color.primaryDark
     },
