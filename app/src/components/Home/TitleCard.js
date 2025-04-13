@@ -20,7 +20,7 @@ const TitleCard = ()=>{
                         <Text style={styles.starterName}>{user?.starterName}</Text>
                     </View>
                     <View style={{...styles.colCard,alignItems:"flex-end"}}>
-                        <MaterialIcons name="battery-6-bar" size={40} style={styles.batteryCont} color={Color.green} />
+                        <MaterialIcons name="battery-6-bar" size={40} style={styles.batteryCont} color={Color.limegreen} />
 
                         <Text style={styles.batteryText}>{"90%"}</Text>
                     </View>
@@ -69,7 +69,7 @@ const styles = StyleSheet.create({
         borderRadius:5
     },
     starterName:{
-        fontSize: 20,
+        fontSize: 18,
         fontWeight: 600,
         color: Color.primaryDark
     },

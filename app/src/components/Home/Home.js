@@ -9,6 +9,7 @@ import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import TitleCard from './TitleCard';
 import TimerCard from './TimerCard';
 import VoltValues from './VoltValues';
+import StartCard from './StartCard';
 
 const Home = () => {
     
@@ -23,11 +24,11 @@ const Home = () => {
             </View>
 
             <View style={styles.card}>
-                <VoltValues />
+                <StartCard />
             </View>
 
             <View style={styles.card}>
-                <TimerCard />
+                <VoltValues />
             </View>
 
         </View>

@@ -20,7 +20,7 @@ const VoltValues = () => {
                     </View>
                 </View>
                 <View style={{ ...styles.colCard, flex: 1, alignItems: "flex-start" }}>
-                    <Text style={styles.starterName}>Volt Status</Text>
+                    <Text style={{...styles.starterName, fontSize:17}}>Volt Status</Text>
                 </View>
 
             </View>
@@ -28,14 +28,23 @@ const VoltValues = () => {
             <View style={styles.rowCard}>
                 <View style={styles.row}>
                     <View style={{ ...styles.colCard, flex: 1, alignItems: "flex-start" }}>
-                        <Text style={styles.starterName}>I/P : <Text style={{ ...styles.starterName, color: Color.secondaryDark }}>000 V</Text></Text>
+                        <Text style={styles.starterName}>I/P    : <Text style={{ ...styles.starterName, color: Color.secondaryDark }}>000 V</Text></Text>
                     </View>
                     <View style={{ ...styles.colCard, flex: 1, alignItems: "flex-start" }}>
-                        <Text style={styles.starterName}>SET : <Text style={{ ...styles.starterName, color: Color.secondaryDark }}>[000]</Text></Text>
+                        <Text style={styles.starterName}>SET            : <Text style={{ ...styles.starterName, color: Color.secondaryDark }}>[000]</Text></Text>
                     </View>
                 </View>
+            </View>
 
-
+            <View style={styles.rowCard}>
+                <View style={styles.row}>
+                    <View style={{ ...styles.colCard, flex: 1, alignItems: "flex-start" }}>
+                        <Text style={styles.starterName}>iDRY : <Text style={{ ...styles.starterName, color: Color.secondaryDark }}>[00] A</Text></Text>
+                    </View>
+                    <View style={{ ...styles.colCard, flex: 1, alignItems: "flex-start" }}>
+                        <Text style={styles.starterName}>O/p [00] A : <Text style={{ ...styles.starterName, color: Color.secondaryDark }}>00 A</Text></Text>
+                    </View>
+                </View>
             </View>
         </>
     )
