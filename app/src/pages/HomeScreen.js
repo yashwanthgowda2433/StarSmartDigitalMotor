@@ -35,7 +35,7 @@ const HomeScreen = () => {
           return Math.abs(gestureState.dx) > 20;
         },
         onPanResponderRelease: (_, gestureState) => {
-          if (gestureState.dx > 30) {
+          if (gestureState.dx > 60) {
             setIsOpened(true);
           } else if (gestureState.dx < -30) {
             setIsOpened(false);

@@ -10,6 +10,7 @@ import TitleCard from './TitleCard';
 import TimerCard from './TimerCard';
 import VoltValues from './VoltValues';
 import StartCard from './StartCard';
+import RefreshCard from './RefreshCard';
 
 const Home = () => {
     
@@ -23,12 +24,16 @@ const Home = () => {
                 <TimerCard />
             </View>
 
-            <View style={styles.card}>
+            <View style={{flexDirection:"row",justifyContent:"center", alignItems:"center", padding:0, marginTop:6,marginBottom:15,backgroundColor:Color.transparent}}>
                 <StartCard />
             </View>
 
             <View style={styles.card}>
                 <VoltValues />
+            </View>
+
+            <View style={styles.card}>
+                <RefreshCard />
             </View>
 
         </View>

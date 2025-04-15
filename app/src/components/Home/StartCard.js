@@ -12,13 +12,13 @@ const StartCard = ()=>{
 
     return (
         <View style={styles.rowCard}>
-                    <View style={{...styles.colCard, marginLeft:0}}>
+                    <View style={{...styles.colCard, marginLeft:0, alignItems:"flex-end", marginRight:10 }}>
                         <TouchableOpacity style={styles.startButton}>
                             <FontAwesome name="power-off" size={32} color={Color.white} />
                             <Text style={{color:Color.white, fontWeight:600}}>ON</Text>
                         </TouchableOpacity>
                     </View>
-                    <View style={{ ...styles.colCard }}>
+                    <View style={{ ...styles.colCard, alignItems:"flex-start", marginLeft:10 }}>
                         <TouchableOpacity style={styles.stopButton}>
                             <FontAwesome name="power-off" size={32} color={Color.white} />
                             <Text style={{color:Color.white, fontWeight:600}}>OFF</Text>
@@ -40,9 +40,8 @@ const styles = StyleSheet.create({
         flexDirection: "column",
         justifyContent: "center",
         alignItems: "center",
-        marginLeft:10,
         position:"relative",
-        width:"50%"
+        width:"47%"
     },
     startButton:{
         width:90,

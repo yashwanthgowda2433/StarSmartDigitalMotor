@@ -42,7 +42,7 @@ const VoltValues = () => {
                         <Text style={styles.starterName}>iDRY : <Text style={{ ...styles.starterName, color: Color.secondaryDark }}>[00] A</Text></Text>
                     </View>
                     <View style={{ ...styles.colCard, flex: 1, alignItems: "flex-start" }}>
-                        <Text style={styles.starterName}>O/p [00] A : <Text style={{ ...styles.starterName, color: Color.secondaryDark }}>00 A</Text></Text>
+                        <Text style={styles.starterName}>O/P [00] A : <Text style={{ ...styles.starterName, color: Color.secondaryDark }}>00 A</Text></Text>
                     </View>
                 </View>
             </View>
